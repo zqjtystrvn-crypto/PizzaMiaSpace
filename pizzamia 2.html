@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Mia Space</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f8f4ec;
+            font-family: sans-serif;
+            color: #333;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background-color: #f8f4ec;
+        }
+
+        .logo {
+            font-family: 'Raleway', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #e30613;
+        }
+
+        .login-btn {
+            padding: 10px 20px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background: transparent;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        .hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://bochkoff.ru/wp-content/uploads//2019/07/DSC1365-HDR-Pano._1600jpg.jpg') center/cover no-repeat;
+            filter: blur(3px);
+            transform: scale(1.05);
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            color: #e30613;
+        }
+
+        .hero-content p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .quick-menu {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            height: 180px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card img {
+            width: 60px;
+            margin-bottom: 10px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .why {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .why h2 {
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .why-cards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+        }
+
+        .why-card {
+            background: white;
+            width: 280px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .why-icon {
+            width: 40px;
+            margin-bottom: 15px;
+        }
+
+        .why-card h4 {
+            margin-bottom: 15px;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer {
+            background: linear-gradient(to right, #2b2b2b, #000000);
+            color: white;
+            padding: 35px 60px 20px 60px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Raleway', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #e30613;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e30613;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #bbbbbb;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: #f5f5f5;
+            width: 520px;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            text-align: center;
+        }
+
+        .modal-box h2 {
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .phone-input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid #ccc;
+            padding: 10px;
+            font-size: 18px;
+            margin-bottom: 30px;
+            background: transparent;
+            outline: none;
+        }
+
+        .confirm-btn {
+            margin-top: 30px;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #e5e5e5;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .terms {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .terms a {
+            color: #8bbf5a;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .modal-box {
+                width: 90%;
+            }
+        }
+
+        .review-btn {
+            padding: 10px 30px;
+            border-radius: 25px;
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* hover как в Figma */
+        .review-btn:hover {
+            background: white;
+            color: #e30613;
+            transform: scale(1.05);
+        }
+        .faq-item {
+            background: white; /* заменили серый на белый */
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+}
+
+        .faq-question {
+            padding: 20px;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+}
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            font-size: 15px;
+            color: #555;
+            transition: all 0.3s ease;
+}
+
+        .faq-item.active .faq-answer {
+            max-height: 150px;
+            padding: 15px 20px 20px;
+}
+        #helpPage {
+            background: #f8f4ec;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+}
+
+        #helpPage > div:last-child {
+            margin-top: auto;
+}
+    </style>
+</head>
+
+<body>
+    <div id="mainPage">
+        <header>
+            <div class="logo">Pizza Mia Space</div>
+            <button class="login-btn" onclick="openModal()">Войти / Зарегистрироваться</button>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Pizza Mia</h1>
+                <p>Получи идеальный вкус</p>
+            </div>
+        </section>
+
+        <section class="quick-menu">
+            <div class="card" onclick="openReviews()">
+                <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcSERXH3jjOLiieT8KLMMe0Uvl2AqxoTWa26Szed64M1Rj9AwCEq">
+                <h3>Отзывы</h3>
+            </div>
+
+            <div class="card">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTAW8OkZ_1OaDKQeK2gJRxDit41nWnGlOeFym6H3nOb6mZrafsZ">
+                <h3>Сделать заказ</h3>
+            </div>
+
+            <div class="card" onclick="openHelp()">
+                <img src="https://gd-hbimg.huaban.com/b4a004737305d89246b407e23c2da52d1b026e1b917e-YzKwV9_fw658">
+                <h3>Помощь</h3>
+            </div>
+        </section>
+
+        <section class="why">
+            <h2>Почему выбирают Pizza Mia Space?</h2>
+
+            <div class="why-cards">
+                <div class="why-card">
+                    <img src="https://media.licdn.com/dms/image/v2/D4D0BAQHy_pQOJSH_sg/company-logo_200_200/company-logo_200_200/0/1738825828164/runnel_ai_logo?e=2147483647&v=beta&t=LKZWwut8LVXsqbhpqlGKUokXFOleVFqnH73Vay1qz0g" class="why-icon">
+                    <h4>Безопасность</h4>
+                    <p>Сертифицированные ингредиенты, соответствующие требованиям Роспотребнадзора</p>
+                </div>
+
+                <div class="why-card">
+                    <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTPSlm_1XKXcD9BfMkB_zRSfEUrVRazycQ6UiKYO2YZXQmAPr2U" class="why-icon">
+                    <h4>Отзывы</h4>
+                    <p>Оценивайте курьера и доставку отдельно для лучшего сервиса</p>
+                </div>
+
+                <div class="why-card">
+                    <img src="https://dom-tn.storage.yandexcloud.net/iblock/cc9/cc9bbebee2cbce37e511d980119b2d13/1fbfe7950a584731a823fc39204560ca.gif" class="why-icon">
+                    <h4>Персонализация</h4>
+                    <p>Убирайте из блюда нелюбимые или аллергенные ингредиенты</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-logo">Pizza Mia Space</div>
+
+                <div class="footer-links">
+                    <a href="#">О нас</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2024 Pizza Mia. Все права защищены.
+            </div>
+        </footer>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div class="modal" id="authModal">
+        <div class="modal-box">
+            <span class="close" onclick="closeModal()">✕</span>
+
+            <h2>Вход в личный кабинет</h2>
+
+            <input type="tel" placeholder="+7 (___) ___-__-__" class="phone-input" id="phoneInput">
+
+            <div class="terms">
+                <label>
+                    <input type="checkbox">
+                    Я принимаю
+                </label>
+
+                <p>
+                    <a href="https://smartomato.ru/terms.pdf" target="_blank" target="_blank">условия обслуживания</a>
+                </p>
+
+                <p>и</p>
+
+                <p>
+                    <a href="https://pizzamia.ru/rules" target="_blank">условия обработки и хранения персональных данных</a>
+                </p>
+            </div>
+
+            <button class="confirm-btn">
+                Подтвердить номер через SMS
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function openHelp() {
+           document.getElementById("mainPage").style.display = "none";
+           document.getElementById("helpPage").style.display = "flex";
+           window.scrollTo(0, 0);
+}
+
+        function toggleFaq(el) {
+           let item = el.parentElement;
+           item.classList.toggle("active");
+}
+        function openModal() {
+            document.getElementById("authModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("authModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById("authModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Ограничение ввода только цифрами в поле телефона с автоматическим плюсом
+        document.getElementById('phoneInput').addEventListener('input', function(e) {
+            let value = this.value;
+            if (!value.startsWith('+')) {
+                value = '+' + value.replace(/\D/g, '');
+            } else {
+                value = '+' + value.slice(1).replace(/\D/g, '');
+            }
+            this.value = value;
+        });
+
+function openReviews() {
+    hideAllPages();
+    document.getElementById("reviewsPage").style.display = "flex";
+    window.scrollTo(0, 0);
+}
+
+function openBelinskyReviews() {
+    hideAllPages();
+    document.getElementById("belinskyReviewsPage").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    hideAllPages();
+    document.getElementById("mainPage").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+function goToReviewsList() {
+    hideAllPages();
+    document.getElementById("reviewsPage").style.display = "flex";
+    window.scrollTo(0, 0);
+}
+        function hideAllPages() {
+           document.getElementById("mainPage").style.display = "none";
+           document.getElementById("reviewsPage").style.display = "none";
+           document.getElementById("helpPage").style.display = "none";
+           document.getElementById("belinskyReviewsPage").style.display = "none";
+}
+    </script>
+
+        <!-- ЭКРАН ОТЗЫВОВ -->
+    <div id="reviewsPage" style="display:none; background:#f8f4ec; min-height:100vh; flex-direction:column;">
+
+        <!-- Верх -->
+        <div style="padding:20px 60px; background:#f8f4ec; font-weight:600; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <span style="color:#e30613; cursor:pointer;" onclick="goHome()">Pizza Mia Space</span>
+                <span style="color:#e30613;"> • Отзывы</span>
+            </div>
+
+            <button onclick="goHome()" style="
+                padding:8px 18px;
+                border-radius:10px;
+                border:1px solid #333;
+                background:transparent;
+                cursor:pointer;
+                transition:0.3s;
+            " onmouseover="this.style.background='#333';this.style.color='#fff';"
+              onmouseout="this.style.background='transparent';this.style.color='#000';">
+                ← Назад
+            </button>
+        </div>
+
+        <div style="
+            height:220px;
+            position:relative;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+        ">
+            <div style="
+                position:absolute;
+                width:100%;
+                height:100%;
+                background:url('file:///C:/Users/Dasha/Desktop/общ%20папка/проекты/фронт/шарики%20пицца%20миа%20—%20копия.webp') center/cover no-repeat;
+                filter: brightness(0.45);
+                z-index:1;
+            "></div>
+
+            <div style="position:relative; z-index:2; text-align:center; color:white;">
+                <div style="font-size:48px; font-weight:300;">
+                    Рестораны
+                </div>
+                <div style="font-size:14px; opacity:0.8; margin-top:10px;">
+                    г. Екатеринбург
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточки -->
+        <div style="padding:40px 80px; flex: 1;">
+            <div style="background:#e30613; color:white; padding:30px; border-radius:20px; margin-bottom:25px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-size:24px; font-weight:700;">Ул. Белинского, д.22</div>
+                </div>
+                <button onclick="openBelinskyReviews()" class="review-btn">перейти</button> 
+            </div>
+
+            <div style="background:#e30613; color:white; padding:30px; border-radius:20px; margin-bottom:25px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-size:24px; font-weight:700;">Ул. 8 марта, 149</div>
+                    <div style="font-size:14px;">ТРЦ Мегаполис</div>
+                </div>
+                <button class="review-btn">перейти</button>
+            </div>
+
+            <div style="background:#e30613; color:white; padding:30px; border-radius:20px; margin-bottom:25px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <div style="font-size:24px; font-weight:700;">Ул. Металлургов, 87</div>
+                    <div style="font-size:14px;">ТРЦ Мега</div>
+                </div>
+                <button class="review-btn">перейти</button>
+            </div>
+        </div>
+
+        <!-- === ЧЁРНЫЙ ФУТЕР === -->
+        <div class="footer">
+            <div class="footer-top">
+                <div class="footer-logo">Pizza Mia Space</div>
+
+                <div class="footer-links">
+                    <a href="#">О нас</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2024 Pizza Mia. Все права защищены.
+            </div>
+        </div>
+    </div>
+
+        
+    <!-- ЭКРАН ПОМОЩИ -->
+<div id="helpPage" style="display:none;">
+
+    <!-- Верх -->
+    <div style="padding:20px 60px; background:#f8f4ec; font-weight:600; display:flex; justify-content:space-between; align-items:center;">
+        
+        <div>
+            <span style="color:#e30613; cursor:pointer;" onclick="goHome()">Pizza Mia Space</span>
+            <span style="color:#e30613;"> • Помощь</span>
+        </div>
+
+        <button onclick="goHome()" style="
+            padding:8px 18px;
+            border-radius:10px;
+            border:1px solid #333;
+            background:transparent;
+            cursor:pointer;
+            transition:0.3s;
+        " onmouseover="this.style.background='#333';this.style.color='#fff';"
+          onmouseout="this.style.background='transparent';this.style.color='#000';">
+            ← Назад
+        </button>
+    </div>
+
+    <!-- Заголовок -->
+    <div style="text-align:center; padding:80px 20px 40px;">
+        <h1 style="font-size:48px; color:#e30613;">Часто задаваемые вопросы</h1>
+        <p style="margin-top:15px; color:#e30613; cursor:pointer;">→ написать в поддержку ←</p>
+    </div>
+
+    <!-- FAQ -->
+    <div style="max-width:900px; margin:0 auto; padding:0 20px 80px;">
+
+        <!-- Вопрос -->
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Почему время доставки может быть увеличино?
+                <span>⌄</span>
+            </div>
+            <div class="faq-answer">
+                Время доставки может увеличиваться из-за высокой загрузки кухни или погодных условий.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Есть ли возможность воспользоваться рестораном для проведения мероприятия?
+                <span>⌄</span>
+            </div>
+            <div class="faq-answer">
+                Да, вы можете связаться с нами для уточнения условий аренды.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                Можно ли заказать доставку еды в офис или на дом?
+                <span>⌄</span>
+            </div>
+            <div class="faq-answer">
+                Да, доставка доступна как на дом, так и в офис.
+            </div>
+        </div>
+
+    </div>
+<div class="footer">
+    <div class="footer-top">
+        <div class="footer-logo">Pizza Mia Space</div>
+
+        <div class="footer-links">
+            <a href="#">О нас</a>
+            <a href="#">Контакты</a>
+            <a href="#">Политика конфиденциальности</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 Pizza Mia. Все права защищены.
+    </div>
+</div>
+</div>
+<!-- ЭКРАН ОТЗЫВОВ ДЛЯ УЛ. БЕЛИНСКОГО -->
+<div id="belinskyReviewsPage" style="display:none; background:#f8f4ec; min-height:100vh; font-family: system-ui, -apple-system, sans-serif;">
+
+    <!-- Верхняя панель -->
+    <div style="padding:20px 60px; background:#f8f4ec; font-weight:600; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <span style="color:#e30613; cursor:pointer;" onclick="goToReviewsList()">Pizza Mia Space</span>
+            <span style="color:#e30613;"> • Отзывы</span>
+        </div>
+        <button onclick="goToReviewsList()" style="
+            padding:8px 18px;
+            border-radius:10px;
+            border:1px solid #333;
+            background:transparent;
+            cursor:pointer;
+            transition:0.3s;
+        " onmouseover="this.style.background='#333';this.style.color='#fff';"
+          onmouseout="this.style.background='transparent';this.style.color='#000';">
+            ← Назад
+        </button>
+    </div>
+
+    <!-- Hero -->
+    <div style="position:relative; height:320px; overflow:hidden;">
+        <img src="https://avatars.mds.yandex.net/get-altay/14020851/2a00000192a44da22a80a37d73d6ab88e28a/XXL_height" 
+             style="width:100%; height:100%; object-fit:cover; filter: brightness(0.78);" 
+             alt="Pizza Mia Белинского">
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.22); z-index:1;"></div>
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; padding:0 20px; z-index:2;">
+            <div style="font-size:42px; font-weight:400; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">Ул. Белинского, д.22</div>
+            <div style="font-size:16px; opacity:0.95; margin-top:8px; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">г. Екатеринбург</div>
+        </div>
+    </div>
+
+    <!-- Рейтинг -->
+    <div style="padding:30px 60px 20px; background:#f8f4ec;">
+        <div style="display:flex; align-items:center; gap:2px; margin-bottom:10px;">
+            <span style="font-size:54px; color:#facc15; line-height:1;">★</span>
+            <span style="font-size:54px; color:#facc15; line-height:1;">★</span>
+            <span style="font-size:54px; color:#facc15; line-height:1;">★</span>
+            <span style="font-size:54px; color:#facc15; line-height:1;">★</span>
+            <span style="font-size:54px; background: linear-gradient(90deg, #facc15 50%, #d1d5db 50%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height:1;">★</span>
+            
+            <span style="font-size:52px; font-weight:900; color:#9c6644; margin-left:16px; letter-spacing: -1px;">4,4</span>
+        </div>
+        <div style="display:flex; gap:20px; font-size:14px; color:#9c6644;">
+            <span>По умолчанию</span>
+            <span style="color:#e30613; cursor:pointer;">Оставить отзыв</span>
+        </div>
+    </div>
+
+    <!-- Отзывы -->
+    <div style="padding:0 60px 60px;">
+        
+        <!-- Отзыв 1 -->
+        <div style="background:white; border-radius:16px; padding:24px; margin-bottom:24px; box-shadow:0 4px 15px rgba(0,0,0,0.06);">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:12px;">
+                <span style="font-size:28px; color:#facc15; line-height:1;">★★★★</span>
+                <span style="font-size:28px; color:#d1d5db; line-height:1;">★</span>
+                <span style="font-weight:600; color:#9c6644; margin-left:8px;">Анна Кокшарова</span>
+            </div>
+            <p style="line-height:1.5; color:#9c6644; margin-bottom:16px;">
+                Часто большие очереди. Персонал неплохой. Доставка слишком долгая. Какая то ждали три с половиной часа 😊 А так всегда вкусно. Особенно нравится пицца. Всё свежее
+            </p>
+            <div style="text-align:right; font-size:13px; color:#888;">12.04.26</div>
+        </div>
+
+        <!-- Отзыв 2 -->
+        <div style="background:white; border-radius:16px; padding:24px; box-shadow:0 4px 15px rgba(0,0,0,0.06);">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:12px;">
+                <span style="font-size:28px; color:#facc15; line-height:1;">★★★★★</span>
+                <span style="font-weight:600; color:#9c6644; margin-left:8px;">Миша Корчемкин</span>
+            </div>
+            <p style="line-height:1.5; color:#9c6644; margin-bottom:16px;">
+                Ставлю 5 звёзд так как это одно из старых, вкусных, и быстрых мест общепита в городе! Часто туда захожу. Зашел, перекусил, пошел дальше. Рекомендую 👍
+            </p>
+            <div style="text-align:right; font-size:13px; color:#888;">30.05.24</div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <div class="footer" style="margin-top:auto;">
+        <div class="footer-top">
+            <div class="footer-logo">Pizza Mia Space</div>
+            <div class="footer-links">
+                <a href="#">О нас</a>
+                <a href="#">Контакты</a>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 Pizza Mia. Все права защищены.
+        </div>
+    </div>
+</div>
+</body>
+</html>
